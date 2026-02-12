@@ -5,6 +5,7 @@ import (
 	"log"
 	"os"
 
+	"github.com/argon2r/nano-url/routes"
 	"github.com/gofiber/fiber/v2"
 	"github.com/gofiber/fiber/v2/middleware/logger"
 	"github.com/joho/godotenv"
@@ -22,11 +23,14 @@ func main() {
 		fmt.Println(err)
 	}
 
-	app := fiber.New()
+	app := fiber.New() // it creates a new fiber web server instance
+	// app is now the web application object
 
 	app.Use(logger.New())
+	// it adds the logging middleware to the app
 
 	setupRoutes(app)
 
 	log.Fatal(app.Listen(os.Getenv("APP_PORT")))
+	// it starts the server and makes it listen on the port specified on our environment variable
 }

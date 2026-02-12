@@ -9,9 +9,7 @@ func EnforceHTTP(url string) string {
 	if len(url) < 4 ||  url[:4] != "http" { // if lengh of url is less than 4 or url doesn't have http
 		return "http://" + url
 	}
-
 	return url
-
 }
 
 func RemoveDomainError(url string) bool {
